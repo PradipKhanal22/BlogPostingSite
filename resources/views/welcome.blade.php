@@ -70,7 +70,9 @@
                 @foreach ($featuredPosts->take(2) as $post)
                     <article class="relative flex flex-col bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 group">
                         <div class="relative h-64 overflow-hidden">
-                            <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' }}" alt="{{ $post->title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            <a href="{{ route('posts.show', $post) }}">
+                                <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' }}" alt="{{ $post->title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                            </a>
                             <div class="absolute top-4 left-4">
                                 <a href="{{ route('categories.show', $post->category) }}" class="px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full shadow-sm">{{ $post->category->name }}</a>
                             </div>
