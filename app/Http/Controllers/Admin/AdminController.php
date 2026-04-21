@@ -43,6 +43,39 @@ class AdminController extends Controller
             ->reverse()
             ->values();
 
-        return view('admin.dashboard', compact('stats', 'recentPosts', 'recentComments', 'categoryData', 'viewsTrend'));
+        // User Growth (Last 7 days)
+        $userGrowth = User::selectRaw('DATE(created_at) as date, COUNT(*) as count')
+            ->groupBy('date')
+            ->orderBy('date', 'desc')
+            ->take(7)
+            ->get()
+            ->reverse()
+            ->values();
+
+        // Post Status Distribution
+        $postStatusData = [
+            ['label' => 'Published', 'count' => Post::where('status', 'published')->count()],
+            ['label' => 'Draft', 'count' => Post::where('status', 'draft')->count()],
+        ];
+
+        // Comment Activity (Last 7 days)
+        $commentActivity = Comment::selectRaw('DATE(created_at) as date, COUNT(*) as count')
+            ->groupBy('date')
+            ->orderBy('date', 'desc')
+            ->take(7)
+            ->get()
+            ->reverse()
+            ->values();
+
+        return view('admin.dashboard', compact(
+            'stats', 
+            'recentPosts', 
+            'recentComments', 
+            'categoryData', 
+            'viewsTrend',
+            'userGrowth',
+            'postStatusData',
+            'commentActivity'
+        ));
     }
 }

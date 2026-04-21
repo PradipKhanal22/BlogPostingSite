@@ -57,26 +57,99 @@
             </div>
         </div>
 
-        <!-- Stats Section -->
-        <div class="bg-gray-50 py-20">
+        <!-- Our Story Section -->
+        <div class="py-24 bg-gray-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                    <div>
-                        <div class="text-4xl font-extrabold text-indigo-600 mb-2">10K+</div>
-                        <div class="text-gray-500 font-medium">Monthly Readers</div>
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Our Story</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                        It all started in a small coffee shop with a shared frustration: the lack of a truly community-focused platform for developer voices. We wanted more than just a place to host code; we wanted a place to share the stories *behind* the code.
+                    </p>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Today, BlogSite has grown into a vibrant ecosystem where thousands of developers from all over the world come to share their triumphs, their bugs, and their breakthroughs. We're not just a blog; we're a movement to democratize knowledge in tech.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-gray-900">What We Stand For</h2>
+                    <p class="mt-4 text-gray-500">The core values that drive every decision we make.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Open Knowledge</h3>
+                        <p class="text-gray-600">We believe information should be free and accessible. Our platform is built on the principle of open-source wisdom.</p>
                     </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-indigo-600 mb-2">500+</div>
-                        <div class="text-gray-500 font-medium">Expert Writers</div>
+                    <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Inclusivity</h3>
+                        <p class="text-gray-600">From juniors to seniors, everyone's voice matters. We foster a community where curiosity is celebrated and ego is checked at the door.</p>
                     </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-indigo-600 mb-2">50+</div>
-                        <div class="text-gray-500 font-medium">Topic Categories</div>
+                    <div class="p-8 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Innovation</h3>
+                        <p class="text-gray-600">We're constantly pushing the boundaries of what a blogging platform can be, leveraging the latest tech to improve your experience.</p>
                     </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-indigo-600 mb-2">24/7</div>
-                        <div class="text-gray-500 font-medium">Support</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Team Section -->
+        <div class="py-24 bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold">Meet the Founders</h2>
+                    <p class="mt-4 text-indigo-300">The passionate team behind the platform.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-6">
+                            <img src="https://ui-avatars.com/api/?name=Alex+Rivers&size=200&background=4F46E5&color=fff" alt="Alex Rivers" class="w-48 h-48 rounded-full border-4 border-indigo-500 shadow-xl transition transform group-hover:scale-105">
+                        </div>
+                        <h3 class="text-2xl font-bold">Alex Rivers</h3>
+                        <p class="text-indigo-400 font-medium mb-4">Co-Founder & CEO</p>
+                        <p class="text-gray-400 italic">"Code is my language, but storytelling is my passion."</p>
                     </div>
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-6">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Chen&size=200&background=7C3AED&color=fff" alt="Sarah Chen" class="w-48 h-48 rounded-full border-4 border-purple-500 shadow-xl transition transform group-hover:scale-105">
+                        </div>
+                        <h3 class="text-2xl font-bold">Sarah Chen</h3>
+                        <p class="text-purple-400 font-medium mb-4">Co-Founder & CTO</p>
+                        <p class="text-gray-400 italic">"Building bridges through binary and community."</p>
+                    </div>
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-6">
+                            <img src="https://ui-avatars.com/api/?name=Marcus+Tye&size=200&background=2563EB&color=fff" alt="Marcus Tye" class="w-48 h-48 rounded-full border-4 border-blue-500 shadow-xl transition transform group-hover:scale-105">
+                        </div>
+                        <h3 class="text-2xl font-bold">Marcus Tye</h3>
+                        <p class="text-blue-400 font-medium mb-4">Head of Design</p>
+                        <p class="text-gray-400 italic">"Every pixel should tell a part of the story."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Join Us CTA -->
+        <div class="relative py-24 bg-indigo-600">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Ready to share your story?</h2>
+                <p class="mt-6 text-xl text-indigo-100">Join our growing community of writers and readers today.</p>
+                <div class="mt-10">
+                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-xl text-indigo-600 bg-white hover:bg-indigo-50 shadow-xl transition transform hover:-translate-y-1">
+                        Get Started Now
+                    </a>
                 </div>
             </div>
         </div>

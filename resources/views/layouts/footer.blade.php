@@ -27,8 +27,8 @@
                 <ul class="space-y-3">
                     <li><a href="{{ route('home') }}" class="text-gray-400 hover:text-indigo-400 transition text-sm">Home</a></li>
                     <li><a href="{{ route('posts.index') }}" class="text-gray-400 hover:text-indigo-400 transition text-sm">Blogs</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition text-sm">Categories</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-indigo-400 transition text-sm">About Us</a></li>
+                    <li><a href="{{ route('categories.index') }}" class="text-gray-400 hover:text-indigo-400 transition text-sm">Categories</a></li>
+                    <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-indigo-400 transition text-sm">About Us</a></li>
                 </ul>
             </div>
             

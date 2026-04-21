@@ -131,15 +131,24 @@
                 </div>
 
                 <!-- Newsletter Widget -->
-                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Subscribe to our Newsletter</h3>
-                    <p class="text-gray-500 mb-6 text-sm">Get the latest posts delivered right to your inbox. No spam.</p>
-                    <form action="#" method="POST">
-                        <div class="flex flex-col gap-3">
-                            <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition" required>
-                            <button type="submit" class="w-full px-4 py-3 bg-gray-900 text-white font-bold rounded-lg hover:bg-gray-800 transition">Subscribe</button>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100" x-data="{ subscribed: false }">
+                    <div x-show="!subscribed">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Subscribe to our Newsletter</h3>
+                        <p class="text-gray-500 mb-6 text-sm">Get the latest posts delivered right to your inbox. No spam.</p>
+                        <form @submit.prevent="subscribed = true">
+                            <div class="flex flex-col gap-3">
+                                <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition" required>
+                                <button type="submit" class="w-full px-4 py-3 bg-gray-900 text-white font-bold rounded-lg hover:bg-gray-800 transition">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div x-show="subscribed" x-cloak class="text-center py-4">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
                         </div>
-                    </form>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">You're subscribed!</h3>
+                        <p class="text-gray-500 text-sm">Thanks for joining our community.</p>
+                    </div>
                 </div>
 
             </aside>

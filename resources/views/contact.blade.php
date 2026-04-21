@@ -49,25 +49,36 @@
 
                 <!-- Contact Form -->
                 <div class="lg:col-span-2 bg-white rounded-3xl p-10 shadow-sm border border-gray-100 mt-8 lg:mt-0">
-                    <form action="#" method="POST" class="space-y-6">
+                    @if(session('success'))
+                        <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    <form action="{{ route('contact.store') }}" method="POST" class="space-y-6">
                         @csrf
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                                <input type="text" name="name" id="name" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all" placeholder="John Doe">
+                                <input type="text" name="name" id="name" value="{{ old('name') }}" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('name') border-red-500 @enderror" placeholder="John Doe">
+                                @error('name') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                             </div>
                             <div>
                                 <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                                <input type="email" name="email" id="email" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all" placeholder="john@example.com">
+                                <input type="email" name="email" id="email" value="{{ old('email') }}" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('email') border-red-500 @enderror" placeholder="john@example.com">
+                                @error('email') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                             </div>
                         </div>
                         <div>
                             <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
-                            <input type="text" name="subject" id="subject" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all" placeholder="How can we help?">
+                            <input type="text" name="subject" id="subject" value="{{ old('subject') }}" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('subject') border-red-500 @enderror" placeholder="How can we help?">
+                            @error('subject') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                            <textarea id="message" name="message" rows="6" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all" placeholder="Your message here..."></textarea>
+                            <textarea id="message" name="message" rows="6" class="w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('message') border-red-500 @enderror" placeholder="Your message here...">{{ old('message') }}</textarea>
+                            @error('message') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
                         <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 px-6 rounded-xl hover:bg-indigo-700 transform hover:-translate-y-1 transition-all duration-200 shadow-lg hover:shadow-indigo-200">
                             Send Message

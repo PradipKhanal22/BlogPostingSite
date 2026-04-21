@@ -45,9 +45,9 @@
                 </div>
             </div>
 
-            <!-- Charts Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-                <!-- Traffic Analytics -->
+            <!-- Charts Section (Row 1) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Post Views Trend -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-xl font-bold text-gray-900">Post Views Trend</h2>
@@ -58,13 +58,47 @@
                     </div>
                 </div>
 
-                <!-- Category Distribution -->
+                <!-- User Growth -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
                     <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-bold text-gray-900">Category Distribution</h2>
+                        <h2 class="text-xl font-bold text-gray-900">User Growth</h2>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">New Signups</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section (Row 2) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                <!-- Category Distribution -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 col-span-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Topics</h2>
                     </div>
                     <div class="h-64">
                         <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Post Status -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 col-span-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Post Status</h2>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comment Activity -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 col-span-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Comments</h2>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="commentActivityChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -216,6 +250,82 @@
                         }
                     },
                     cutout: '70%'
+                }
+            });
+            // User Growth Chart
+            const userGrowthCtx = document.getElementById('userGrowthChart').getContext('2d');
+            const userGrowthData = @json($userGrowth);
+            
+            new Chart(userGrowthCtx, {
+                type: 'bar',
+                data: {
+                    labels: userGrowthData.map(d => d.date),
+                    datasets: [{
+                        label: 'New Users',
+                        data: userGrowthData.map(d => d.count),
+                        backgroundColor: '#7C3AED',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F3F4F6' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Status Chart
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            const statusData = @json($postStatusData);
+            
+            new Chart(statusCtx, {
+                type: 'pie',
+                data: {
+                    labels: statusData.map(d => d.label),
+                    datasets: [{
+                        data: statusData.map(d => d.count),
+                        backgroundColor: ['#059669', '#F59E0B'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Comment Activity Chart
+            const commentCtx = document.getElementById('commentActivityChart').getContext('2d');
+            const commentData = @json($commentActivity);
+            
+            new Chart(commentCtx, {
+                type: 'line',
+                data: {
+                    labels: commentData.map(d => d.date),
+                    datasets: [{
+                        label: 'Comments',
+                        data: commentData.map(d => d.count),
+                        borderColor: '#DB2777',
+                        backgroundColor: 'rgba(219, 39, 119, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F3F4F6' } },
+                        x: { grid: { display: false } }
+                    }
                 }
             });
         });

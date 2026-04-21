@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\TaxonomyController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
@@ -17,6 +18,7 @@ Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::resource('posts', PostController::class);
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');

@@ -47,14 +47,51 @@
                 </div>
             </div>
 
-            <!-- Analytics Section -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8" id="analytics-section">
-                <div class="flex items-center justify-between mb-8">
-                    <h2 class="text-xl font-bold text-gray-900">Top Performing Posts</h2>
-                    <span class="text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full tracking-wider uppercase">Most Viewed</span>
+            <!-- Analytics Section (Row 1) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Performance Overview -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8" id="analytics-section">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-xl font-bold text-gray-900">Top Performing Posts</h2>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full tracking-wider uppercase">Most Viewed</span>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
                 </div>
-                <div class="h-80">
-                    <canvas id="performanceChart"></canvas>
+
+                <!-- Category Breakdown -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-xl font-bold text-gray-900">Category Distribution</h2>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="userCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section (Row 2) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Post Status -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-xl font-bold text-gray-900">Post Status</h2>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="userStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comment Activity -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-xl font-bold text-gray-900">Recent Comments</h2>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full tracking-wider uppercase">Engagement</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="userCommentChart"></canvas>
+                    </div>
                 </div>
             </div>
 
@@ -176,6 +213,81 @@
                             grid: { display: false },
                             ticks: { font: { size: 12, weight: '600' } }
                         }
+                    }
+                }
+            });
+
+            // User Category Chart
+            const catCtx = document.getElementById('userCategoryChart').getContext('2d');
+            const catData = @json($userCategoryData);
+            
+            new Chart(catCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: catData.map(c => c.name),
+                    datasets: [{
+                        data: catData.map(c => c.count),
+                        backgroundColor: ['#4F46E5', '#7C3AED', '#2563EB', '#059669', '#D97706'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // User Status Chart
+            const statusCtx = document.getElementById('userStatusChart').getContext('2d');
+            const statusData = @json($postStatusData);
+            
+            new Chart(statusCtx, {
+                type: 'pie',
+                data: {
+                    labels: statusData.map(d => d.label),
+                    datasets: [{
+                        data: statusData.map(d => d.count),
+                        backgroundColor: ['#10B981', '#F59E0B'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // User Comment Activity Chart
+            const commentCtx = document.getElementById('userCommentChart').getContext('2d');
+            const commentData = @json($userCommentActivity);
+            
+            new Chart(commentCtx, {
+                type: 'line',
+                data: {
+                    labels: commentData.map(d => d.date),
+                    datasets: [{
+                        label: 'Comments',
+                        data: commentData.map(d => d.count),
+                        borderColor: '#EC4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F3F4F6' } },
+                        x: { grid: { display: false } }
                     }
                 }
             });

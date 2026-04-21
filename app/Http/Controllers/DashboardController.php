@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Post;
+use App\Models\Comment;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -31,6 +33,29 @@ class DashboardController extends Controller
             ->take(5)
             ->get(['title', 'views']);
 
+        // Chart Data: Post Status Distribution
+        $postStatusData = [
+            ['label' => 'Published', 'count' => $user->posts()->where('status', 'published')->count()],
+            ['label' => 'Draft', 'count' => $user->posts()->where('status', 'draft')->count()],
+        ];
+
+        // Chart Data: Category Breakdown (User's posts)
+        $userCategoryData = $user->posts()
+            ->join('categories', 'posts.category_id', '=', 'categories.id')
+            ->selectRaw('categories.name as name, COUNT(*) as count')
+            ->groupBy('categories.name')
+            ->get();
+
+        // Chart Data: Comment Activity (Last 7 days on user's posts)
+        $userCommentActivity = Comment::whereIn('post_id', $user->posts()->pluck('id'))
+            ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
+            ->groupBy('date')
+            ->orderBy('date', 'desc')
+            ->take(7)
+            ->get()
+            ->reverse()
+            ->values();
+
         return view('dashboard', compact(
             'user', 
             'posts', 
@@ -39,7 +64,10 @@ class DashboardController extends Controller
             'draftPosts', 
             'totalViews', 
             'totalComments',
-            'postPerformance'
+            'postPerformance',
+            'postStatusData',
+            'userCategoryData',
+            'userCommentActivity'
         ));
     }
 }
