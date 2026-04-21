@@ -61,7 +61,7 @@
                 &copy; {{ date('Y') }} {{ config('app.name', 'BlogSite') }}. All rights reserved.
             </p>
             <p class="text-gray-500 text-sm mt-4 md:mt-0 flex items-center">
-                Made with <svg class="w-4 h-4 mx-1 text-red-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg> by Antigravity
+                Made with <svg class="w-4 h-4 mx-1 text-red-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg> by Pradip Khanal
             </p>
         </div>
     </div>

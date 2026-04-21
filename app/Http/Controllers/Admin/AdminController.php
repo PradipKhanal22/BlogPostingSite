@@ -26,6 +26,23 @@ class AdminController extends Controller
         $recentPosts = Post::latest()->take(5)->get();
         $recentComments = Comment::latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentPosts', 'recentComments'));
+        // Chart Data: Categories Distribution
+        $categoryData = Category::withCount('posts')->get()->map(function($category) {
+            return [
+                'name' => $category->name,
+                'count' => $category->posts_count
+            ];
+        });
+
+        // Chart Data: Post Views Trend (Last 7 days)
+        $viewsTrend = Post::selectRaw('DATE(created_at) as date, SUM(views) as total_views')
+            ->groupBy('date')
+            ->orderBy('date', 'desc')
+            ->take(7)
+            ->get()
+            ->reverse()
+            ->values();
+
+        return view('admin.dashboard', compact('stats', 'recentPosts', 'recentComments', 'categoryData', 'viewsTrend'));
     }
 }

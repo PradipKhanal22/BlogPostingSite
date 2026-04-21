@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
+Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+Route::view('/about', 'about')->name('about');
+Route::view('/contact', 'contact')->name('contact');
 
 Route::resource('posts', PostController::class);
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');

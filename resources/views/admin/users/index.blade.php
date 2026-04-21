@@ -29,10 +29,10 @@
                                 <td class="text-left py-3 px-4">{{ $user->created_at->format('M d, Y') }}</td>
                                 <td class="text-left py-3 px-4">
                                     <a href="{{ route('admin.users.edit', $user) }}" class="text-indigo-600 hover:underline">Edit</a>
-                                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline-block ml-4" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline-block ml-4">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                                        <button type="submit" @click.prevent="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-600 hover:underline">Delete</button>
                                     </form>
                                 </td>
                             </tr>

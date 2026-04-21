@@ -45,15 +45,26 @@
                 </div>
             </div>
 
-            <!-- Charts / Analytics Placeholder -->
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-10">
-                <div class="flex items-center justify-between mb-6 border-b pb-4">
-                    <h2 class="text-xl font-bold text-gray-900">Traffic Analytics</h2>
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                <!-- Traffic Analytics -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Post Views Trend</h2>
+                        <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">Last 7 Days</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="viewsChart"></canvas>
+                    </div>
                 </div>
-                <div class="h-64 bg-gray-50 rounded-xl border border-gray-100 flex items-center justify-center text-gray-400 border-dashed">
-                    <div class="text-center">
-                        <svg class="w-12 h-12 mx-auto mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        <p>Detailed traffic charts will be available in the next update.</p>
+
+                <!-- Category Distribution -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Category Distribution</h2>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="categoryChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -111,10 +122,10 @@
                                         <p class="text-xs text-gray-400 mt-2">{{ $comment->created_at->diffForHumans() }}</p>
                                     </div>
                                     <div class="shrink-0 pl-2">
-                                        <form action="{{ route('comments.destroy', $comment) }}" method="POST" onsubmit="return confirm('Delete this comment?');">
+                                        <form action="{{ route('comments.destroy', $comment) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-500 hover:text-red-700 text-sm font-medium">Delete</button>
+                                            <button type="submit" @click.prevent="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-500 hover:text-red-700 text-sm font-medium">Delete</button>
                                         </form>
                                     </div>
                                 </div>
@@ -127,4 +138,87 @@
             </div>
         </main>
     </div>
+    @push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Views Chart
+            const viewsCtx = document.getElementById('viewsChart').getContext('2d');
+            const viewsData = @json($viewsTrend);
+            
+            new Chart(viewsCtx, {
+                type: 'line',
+                data: {
+                    labels: viewsData.map(d => d.date),
+                    datasets: [{
+                        label: 'Total Views',
+                        data: viewsData.map(d => d.total_views),
+                        borderColor: '#4F46E5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#4F46E5',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F3F4F6' },
+                            ticks: { font: { size: 11 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            // Category Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            const catData = @json($categoryData);
+            
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: catData.map(c => c.name),
+                    datasets: [{
+                        data: catData.map(c => c.count),
+                        backgroundColor: [
+                            '#4F46E5', '#7C3AED', '#2563EB', '#059669', '#D97706', '#DC2626', '#DB2777'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+    @endpush
 </x-app-layout>

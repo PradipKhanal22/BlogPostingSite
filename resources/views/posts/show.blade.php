@@ -1,12 +1,12 @@
 <x-app-layout>
     <div class="container mx-auto px-4 py-16">
         <div class="max-w-4xl mx-auto">
-            <img class="w-full h-auto object-cover rounded-lg mb-8" src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://via.placeholder.com/1200x600.png/003366?text=Post+Image' }}" alt="{{ $post->title }}">
+            <img class="w-full h-auto object-cover rounded-lg mb-8 shadow-lg" src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80' }}" alt="{{ $post->title }}">
 
             <h1 class="text-4xl font-bold mb-4">{{ $post->title }}</h1>
 
             <div class="flex items-center text-sm text-gray-600 mb-8">
-                <img class="w-10 h-10 rounded-full mr-4" src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://via.placeholder.com/150' }}" alt="{{ $post->user->name }}">
+                <img class="w-10 h-10 rounded-full mr-4 border border-indigo-100" src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}" alt="{{ $post->user->name }}">
                 <div>
                     <p class="font-semibold">{{ $post->user->name }}</p>
                     <p>{{ $post->published_at->format('M d, Y') }}</p>
@@ -64,7 +64,7 @@
                 <div class="space-y-6">
                     @forelse ($post->comments->sortByDesc('created_at') as $comment)
                         <div class="flex space-x-4">
-                            <img class="w-10 h-10 rounded-full" src="{{ $comment->user->profile_image ? asset('storage/' . $comment->user->profile_image) : 'https://via.placeholder.com/150' }}" alt="{{ $comment->user->name }}">
+                            <img class="w-10 h-10 rounded-full shadow-sm" src="{{ $comment->user->profile_image ? asset('storage/' . $comment->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($comment->user->name).'&color=4F46E5&background=EEF2FF' }}" alt="{{ $comment->user->name }}">
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
                                     <div>
@@ -75,7 +75,7 @@
                                         <form action="{{ route('comments.destroy', $comment) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-500 hover:text-red-700 text-sm">Delete</button>
+                                            <button type="button" @click="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-500 hover:text-red-700 text-sm">Delete</button>
                                         </form>
                                     @endcan
                                 </div>

@@ -24,6 +24,13 @@ class DashboardController extends Controller
         $totalViews = $posts->sum('views');
         $totalComments = $user->posts()->withCount('comments')->get()->sum('comments_count');
 
+        // Chart Data: Top 5 Posts by Views
+        $postPerformance = $user->posts()
+            ->where('status', 'published')
+            ->orderBy('views', 'desc')
+            ->take(5)
+            ->get(['title', 'views']);
+
         return view('dashboard', compact(
             'user', 
             'posts', 
@@ -31,7 +38,8 @@ class DashboardController extends Controller
             'publishedPosts', 
             'draftPosts', 
             'totalViews', 
-            'totalComments'
+            'totalComments',
+            'postPerformance'
         ));
     }
 }

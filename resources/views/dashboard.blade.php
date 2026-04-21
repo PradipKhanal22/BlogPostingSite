@@ -47,16 +47,14 @@
                 </div>
             </div>
 
-            <!-- Analytics Section Placeholder (Phase 5) -->
+            <!-- Analytics Section -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8" id="analytics-section">
-                <div class="flex items-center justify-between mb-6 border-b pb-4">
-                    <h2 class="text-xl font-bold text-gray-900">Performance Overview</h2>
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-xl font-bold text-gray-900">Top Performing Posts</h2>
+                    <span class="text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full tracking-wider uppercase">Most Viewed</span>
                 </div>
-                <div class="h-64 bg-gray-50 rounded-xl border border-gray-100 flex items-center justify-center text-gray-400 border-dashed">
-                    <div class="text-center">
-                        <svg class="w-12 h-12 mx-auto mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
-                        <p>Charts will be available in the next update.</p>
-                    </div>
+                <div class="h-80">
+                    <canvas id="performanceChart"></canvas>
                 </div>
             </div>
 
@@ -84,7 +82,7 @@
                                 <tr class="hover:bg-gray-50 transition">
                                     <td class="p-4">
                                         <div class="flex items-center gap-3">
-                                            <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://picsum.photos/seed/'.$post->id.'/100/100' }}" alt="{{ $post->title }}" class="w-10 h-10 rounded object-cover">
+                                            <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=100&q=80' }}" alt="{{ $post->title }}" class="w-10 h-10 rounded object-cover">
                                             <a href="{{ route('posts.show', $post) }}" class="font-medium text-gray-900 hover:text-indigo-600 transition">{{ $post->title }}</a>
                                         </div>
                                     </td>
@@ -111,10 +109,10 @@
                                     <td class="p-4 text-right space-x-2">
                                         <a href="{{ route('posts.edit', $post) }}" class="inline-flex items-center px-3 py-1 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded transition text-sm font-medium">Edit</a>
                                         
-                                        <form action="{{ route('posts.destroy', $post) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                        <form action="{{ route('posts.destroy', $post) }}" method="POST" class="inline-block">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="inline-flex items-center px-3 py-1 bg-red-50 text-red-700 hover:bg-red-100 rounded transition text-sm font-medium">Delete</button>
+                                            <button type="button" @click="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="inline-flex items-center px-3 py-1 bg-red-50 text-red-700 hover:bg-red-100 rounded transition text-sm font-medium">Delete</button>
                                         </form>
                                     </td>
                                 </tr>
@@ -133,4 +131,55 @@
 
         </div>
     </div>
+    @push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            const data = @json($postPerformance);
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(p => p.title.length > 20 ? p.title.substring(0, 20) + '...' : p.title),
+                    datasets: [{
+                        label: 'Total Views',
+                        data: data.map(p => p.views),
+                        backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                        hoverBackgroundColor: '#4F46E5',
+                        borderRadius: 8,
+                        borderSkipped: false,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111827',
+                            padding: 12,
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 13 },
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: '#F3F4F6' },
+                            ticks: { font: { size: 12, weight: '500' } }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { size: 12, weight: '600' } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    @endpush
 </x-app-layout>

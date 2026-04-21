@@ -17,9 +17,11 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
-            <div class="sticky top-0 z-50">
-                @include('layouts.navigation')
-            </div>
+            @unless(request()->routeIs('admin.*'))
+                <div class="sticky top-0 z-50">
+                    @include('layouts.navigation')
+                </div>
+            @endunless
 
             <!-- Page Heading -->
             @isset($header)
@@ -35,8 +37,12 @@
                 {{ $slot }}
             </main>
 
-            @include('layouts.footer')
+            @unless(request()->routeIs('admin.*'))
+                @include('layouts.footer')
+            @endunless
         </div>
+        
+        <x-delete-modal />
         
         @stack('scripts')
     </body>

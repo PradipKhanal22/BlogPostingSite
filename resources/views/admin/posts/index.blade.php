@@ -32,10 +32,10 @@
                                 </td>
                                 <td class="text-left py-3 px-4">
                                     <a href="{{ route('admin.posts.edit', $post) }}" class="text-indigo-600 hover:underline">Edit</a>
-                                    <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block ml-4" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                    <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block ml-4">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                                        <button type="button" @click="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-600 hover:underline">Delete</button>
                                     </form>
                                 </td>
                             </tr>

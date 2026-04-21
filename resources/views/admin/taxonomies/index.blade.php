@@ -32,7 +32,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <input type="hidden" name="type" value="categories">
-                                                <button type="submit" class="text-red-600 hover:underline" onclick="return confirm('Are you sure?')">Delete</button>
+                                                <button type="button" @click="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-600 hover:underline">Delete</button>
                                             </form>
                                         </td>
                                     </tr>
@@ -75,7 +75,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <input type="hidden" name="type" value="tags">
-                                                <button type="submit" class="text-red-600 hover:underline" onclick="return confirm('Are you sure?')">Delete</button>
+                                                <button type="button" @click="$dispatch('open-delete-modal', { form: $el.closest('form') })" class="text-red-600 hover:underline">Delete</button>
                                             </form>
                                         </td>
                                     </tr>
