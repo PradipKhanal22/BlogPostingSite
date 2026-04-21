@@ -14,17 +14,22 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+    <body class="font-sans text-gray-900 antialiased flex flex-col min-h-screen bg-gray-50">
+        @include('layouts.navigation')
+
+        <div class="flex-grow flex flex-col sm:justify-center items-center pt-10 pb-16 px-4">
+            <div class="mb-8">
+                <a href="/" class="flex flex-col items-center gap-2">
+                    <svg class="w-12 h-12 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">Blog<span class="text-indigo-600">Site</span></span>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full sm:max-w-md mt-2 px-8 py-8 bg-white shadow-lg overflow-hidden sm:rounded-2xl border border-gray-100">
                 {{ $slot }}
             </div>
         </div>
+
+        @include('layouts.footer')
     </body>
 </html>

@@ -20,6 +20,7 @@ class AdminController extends Controller
             'tags' => Tag::count(),
             'users' => User::count(),
             'comments' => Comment::count(),
+            'views' => Post::sum('views'),
         ];
 
         $recentPosts = Post::latest()->take(5)->get();
