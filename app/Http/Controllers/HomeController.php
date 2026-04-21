@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -13,8 +14,23 @@ class HomeController extends Controller
         $featuredPosts = Post::where('status', 'published')->orderBy('views', 'desc')->take(3)->get();
         $latestPosts = Post::where('status', 'published')->latest()->take(9)->get();
         $popularCategories = Category::withCount('posts')->orderBy('posts_count', 'desc')->take(5)->get();
+        $writerCount = User::count();
 
-        return view('welcome', compact('featuredPosts', 'latestPosts', 'popularCategories'));
+        return view('welcome', compact('featuredPosts', 'latestPosts', 'popularCategories', 'writerCount'));
+    }
+
+    public function about()
+    {
+        $stats = [
+            'readers' => Post::sum('views'),
+            'writers' => User::count(),
+            'categories' => Category::count(),
+            'posts' => Post::where('status', 'published')->count(),
+        ];
+
+        $admins = User::where('role', 'admin')->get();
+
+        return view('about', compact('stats', 'admins'));
     }
 
     public function search(Request $request)

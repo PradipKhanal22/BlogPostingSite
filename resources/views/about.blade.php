@@ -72,6 +72,36 @@
             </div>
         </div>
 
+        <!-- Stats Section -->
+        <div class="bg-indigo-600 py-20 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <svg class="w-full h-full" fill="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <circle cx="0" cy="0" r="40" />
+                    <circle cx="100" cy="100" r="40" />
+                </svg>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-extrabold text-white mb-2">{{ number_format($stats['readers']) }}+</div>
+                        <div class="text-indigo-100 font-medium">Total Reads</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-white mb-2">{{ number_format($stats['writers']) }}</div>
+                        <div class="text-indigo-100 font-medium">Expert Writers</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-white mb-2">{{ number_format($stats['categories']) }}</div>
+                        <div class="text-indigo-100 font-medium">Topics</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-white mb-2">{{ number_format($stats['posts']) }}</div>
+                        <div class="text-indigo-100 font-medium">Published Articles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Values Section -->
         <div class="py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,34 +139,20 @@
         <div class="py-24 bg-gray-900 text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-3xl font-extrabold">Meet the Founders</h2>
-                    <p class="mt-4 text-indigo-300">The passionate team behind the platform.</p>
+                    <h2 class="text-3xl font-extrabold">Meet our Team</h2>
+                    <p class="mt-4 text-indigo-300">The passionate people behind the platform.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                    @foreach($admins as $admin)
                     <div class="text-center group">
                         <div class="relative inline-block mb-6">
-                            <img src="https://ui-avatars.com/api/?name=Alex+Rivers&size=200&background=4F46E5&color=fff" alt="Alex Rivers" class="w-48 h-48 rounded-full border-4 border-indigo-500 shadow-xl transition transform group-hover:scale-105">
+                            <img src="{{ $admin->profile_image ? asset('storage/' . $admin->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($admin->name).'&size=200&background=4F46E5&color=fff' }}" alt="{{ $admin->name }}" class="w-40 h-40 rounded-full border-4 border-indigo-500 shadow-xl transition transform group-hover:scale-105 object-cover">
                         </div>
-                        <h3 class="text-2xl font-bold">Alex Rivers</h3>
-                        <p class="text-indigo-400 font-medium mb-4">Co-Founder & CEO</p>
-                        <p class="text-gray-400 italic">"Code is my language, but storytelling is my passion."</p>
+                        <h3 class="text-xl font-bold">{{ $admin->name }}</h3>
+                        <p class="text-indigo-400 font-medium mb-4">{{ ucfirst($admin->role) }}</p>
+                        <p class="text-gray-400 italic text-sm">Joined {{ $admin->created_at->format('M Y') }}</p>
                     </div>
-                    <div class="text-center group">
-                        <div class="relative inline-block mb-6">
-                            <img src="https://ui-avatars.com/api/?name=Sarah+Chen&size=200&background=7C3AED&color=fff" alt="Sarah Chen" class="w-48 h-48 rounded-full border-4 border-purple-500 shadow-xl transition transform group-hover:scale-105">
-                        </div>
-                        <h3 class="text-2xl font-bold">Sarah Chen</h3>
-                        <p class="text-purple-400 font-medium mb-4">Co-Founder & CTO</p>
-                        <p class="text-gray-400 italic">"Building bridges through binary and community."</p>
-                    </div>
-                    <div class="text-center group">
-                        <div class="relative inline-block mb-6">
-                            <img src="https://ui-avatars.com/api/?name=Marcus+Tye&size=200&background=2563EB&color=fff" alt="Marcus Tye" class="w-48 h-48 rounded-full border-4 border-blue-500 shadow-xl transition transform group-hover:scale-105">
-                        </div>
-                        <h3 class="text-2xl font-bold">Marcus Tye</h3>
-                        <p class="text-blue-400 font-medium mb-4">Head of Design</p>
-                        <p class="text-gray-400 italic">"Every pixel should tell a part of the story."</p>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>

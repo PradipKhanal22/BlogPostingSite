@@ -10,7 +10,7 @@
                             <span class="block text-indigo-600 xl:inline">global developer community</span>
                         </h1>
                         <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                            A modern, professional platform for developers and tech enthusiasts to publish, read, and connect. Join thousands of writers today.
+                            A modern, professional platform for developers and tech enthusiasts to publish, read, and connect. Join over <span class="font-bold text-indigo-600">{{ $writerCount }}</span> active writers today.
                         </p>
                         <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                             <div class="rounded-md shadow">
@@ -125,9 +125,9 @@
                 
                 <!-- About Widget -->
                 <div class="bg-indigo-50 rounded-2xl p-8 text-center border border-indigo-100">
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">About BlogSite</h3>
-                    <p class="text-gray-600 mb-6">A community of developers, sharing knowledge, tutorials, and career advice. Join us to elevate your skills.</p>
-                    <a href="#" class="inline-block px-6 py-2 bg-indigo-600 text-white font-semibold rounded-full hover:bg-indigo-700 transition">Learn More</a>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">About {{ config('app.name', 'BlogSite') }}</h3>
+                    <p class="text-gray-600 mb-6">A community of thinkers and creators, sharing knowledge, tutorials, and insights. Join us to elevate your skills.</p>
+                    <a href="{{ route('about') }}" class="inline-block px-6 py-2 bg-indigo-600 text-white font-semibold rounded-full hover:bg-indigo-700 transition">Learn More</a>
                 </div>
 
                 <!-- Newsletter Widget -->
