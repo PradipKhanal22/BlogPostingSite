@@ -131,15 +131,48 @@
                 </div>
 
                 <!-- Newsletter Widget -->
-                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100" x-data="{ subscribed: false }">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100" x-data="{ 
+                    subscribed: false, 
+                    email: '', 
+                    loading: false,
+                    error: '',
+                    async subscribe() {
+                        this.loading = true;
+                        this.error = '';
+                        try {
+                            const response = await fetch('{{ route('newsletter.store') }}', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                },
+                                body: JSON.stringify({ email: this.email })
+                            });
+                            const data = await response.json();
+                            if (response.ok) {
+                                this.subscribed = true;
+                            } else {
+                                this.error = data.message || 'Something went wrong.';
+                            }
+                        } catch (e) {
+                            this.error = 'Failed to subscribe. Please try again.';
+                        } finally {
+                            this.loading = false;
+                        }
+                    }
+                }">
                     <div x-show="!subscribed">
                         <h3 class="text-xl font-bold text-gray-900 mb-2">Subscribe to our Newsletter</h3>
                         <p class="text-gray-500 mb-6 text-sm">Get the latest posts delivered right to your inbox. No spam.</p>
-                        <form @submit.prevent="subscribed = true">
+                        <form @submit.prevent="subscribe">
                             <div class="flex flex-col gap-3">
-                                <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition" required>
-                                <button type="submit" class="w-full px-4 py-3 bg-gray-900 text-white font-bold rounded-lg hover:bg-gray-800 transition">Subscribe</button>
+                                <input type="email" x-model="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition" required>
+                                <button type="submit" :disabled="loading" class="w-full px-4 py-3 bg-gray-900 text-white font-bold rounded-lg hover:bg-gray-800 transition disabled:opacity-50">
+                                    <span x-show="!loading">Subscribe</span>
+                                    <span x-show="loading" x-cloak>Processing...</span>
+                                </button>
                             </div>
+                            <p x-show="error" x-text="error" x-cloak class="mt-2 text-xs text-red-500"></p>
                         </form>
                     </div>
                     <div x-show="subscribed" x-cloak class="text-center py-4">
