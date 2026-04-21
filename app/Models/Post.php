@@ -41,6 +41,15 @@ class Post extends Model
         'published_at' => 'datetime',
     ];
 
+    protected $appends = ['reading_time'];
+
+    public function getReadingTimeAttribute()
+    {
+        $words = str_word_count(strip_tags($this->content));
+        $minutes = ceil($words / 200);
+        return $minutes . ' min read';
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

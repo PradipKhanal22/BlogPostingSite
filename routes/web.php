@@ -38,9 +38,12 @@ Route::get('/tags/{tag:slug}', [TagController::class, 'show'])->name('tags.show'
 Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store')->middleware('auth');
 Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy')->middleware('auth');
 
+use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
+
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::resource('posts', AdminPostController::class);
+    Route::resource('subscribers', AdminSubscriberController::class)->only(['index', 'destroy']);
     Route::get('taxonomies', [TaxonomyController::class, 'index'])->name('taxonomies.index');
     Route::post('taxonomies', [TaxonomyController::class, 'store'])->name('taxonomies.store');
     Route::put('taxonomies/{id}', [TaxonomyController::class, 'update'])->name('taxonomies.update');
