@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-dynamic-component :component="Auth::user()->role === 'admin' ? 'admin-layout' : 'app-layout'">
     <div class="py-12 bg-gray-50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -294,4 +294,4 @@
         });
     </script>
     @endpush
-</x-app-layout>
+</x-dynamic-component>

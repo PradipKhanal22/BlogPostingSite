@@ -42,9 +42,9 @@
             </div>
 
             <!-- Dark Mode Toggle -->
-            <button @click="darkMode = !darkMode" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors">
-                <svg x-show="!darkMode" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                <svg x-show="darkMode" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m3.343-5.657l-.707.707m12.728 0l-.707-.707M6.343 17.657l-.707-.707m12.728 0l-.707.707M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+            <button @click="darkMode = !darkMode" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors">
+                <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m3.343-5.657l-.707.707m12.728 0l-.707-.707M6.343 17.657l-.707-.707m12.728 0l-.707.707M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
             </button>
 
             <!-- Settings Dropdown -->
@@ -77,13 +77,13 @@
                                 <x-dropdown-link :href="route('dashboard')" class="hover:bg-indigo-50 hover:text-indigo-700">
                                     {{ __('Dashboard') }}
                                 </x-dropdown-link>
+                                <x-dropdown-link :href="route('dashboard')" class="hover:bg-indigo-50 hover:text-indigo-700">
+                                    {{ __('My Posts') }}
+                                </x-dropdown-link>
+                                <x-dropdown-link :href="route('profile.edit')" class="hover:bg-indigo-50 hover:text-indigo-700">
+                                    {{ __('Profile Settings') }}
+                                </x-dropdown-link>
                             @endif
-                            <x-dropdown-link :href="route('dashboard')" class="hover:bg-indigo-50 hover:text-indigo-700">
-                                {{ __('My Posts') }}
-                            </x-dropdown-link>
-                            <x-dropdown-link :href="route('profile.edit')" class="hover:bg-indigo-50 hover:text-indigo-700">
-                                {{ __('Profile Settings') }}
-                            </x-dropdown-link>
 
                             <!-- Authentication -->
                             <form method="POST" action="{{ route('logout') }}">
@@ -187,13 +187,13 @@
                         <x-responsive-nav-link :href="route('dashboard')">
                             {{ __('Dashboard') }}
                         </x-responsive-nav-link>
+                        <x-responsive-nav-link :href="route('dashboard')">
+                            {{ __('My Posts') }}
+                        </x-responsive-nav-link>
+                        <x-responsive-nav-link :href="route('profile.edit')">
+                            {{ __('Profile Settings') }}
+                        </x-responsive-nav-link>
                     @endif
-                    <x-responsive-nav-link :href="route('dashboard')">
-                        {{ __('My Posts') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link :href="route('profile.edit')">
-                        {{ __('Profile Settings') }}
-                    </x-responsive-nav-link>
 
                     <!-- Authentication -->
                     <form method="POST" action="{{ route('logout') }}">
