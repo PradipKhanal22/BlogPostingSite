@@ -50,6 +50,7 @@
         </div>
         
         <x-delete-modal />
+        <x-toast />
         
         @stack('scripts')
         <!-- Alpine.js Scroll to Top -->
