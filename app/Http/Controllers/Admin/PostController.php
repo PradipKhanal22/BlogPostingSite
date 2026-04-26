@@ -91,4 +91,19 @@ class PostController extends Controller
         $post->delete();
         return back()->with('success', 'Post deleted successfully.');
     }
+    /**
+     * Approve a pending post.
+     */
+    public function approve(Post $post)
+    {
+        $post->update([
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        // Optional: mark notification as read for the user who clicked it, or all admins.
+        // We'll handle notification marking in the layout or a dedicated route later if needed.
+
+        return back()->with('success', 'Post approved and published successfully.');
+    }
 }

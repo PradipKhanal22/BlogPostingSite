@@ -44,6 +44,11 @@ use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::resource('posts', AdminPostController::class);
+    Route::post('posts/{post}/approve', [AdminPostController::class, 'approve'])->name('posts.approve');
+    Route::post('notifications/read', function () {
+        auth()->user()->unreadNotifications->markAsRead();
+        return back();
+    })->name('notifications.readAll');
     Route::resource('subscribers', AdminSubscriberController::class)->only(['index', 'destroy']);
     Route::get('taxonomies', [TaxonomyController::class, 'index'])->name('taxonomies.index');
     Route::post('taxonomies', [TaxonomyController::class, 'store'])->name('taxonomies.store');

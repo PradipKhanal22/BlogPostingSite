@@ -42,17 +42,30 @@ class PostController extends Controller
         }
 
         if ($request->input('action') === 'publish') {
-            $data['status'] = 'published';
-            $data['published_at'] = now();
+            if (auth()->user()->role === 'admin') {
+                $data['status'] = 'published';
+                $data['published_at'] = now();
+            } else {
+                $data['status'] = 'pending';
+            }
         }
 
         $post = Post::create($data);
+
+        if (isset($data['status']) && $data['status'] === 'pending') {
+            $admins = \App\Models\User::where('role', 'admin')->get();
+            \Illuminate\Support\Facades\Notification::send($admins, new \App\Notifications\PostPendingApproval($post));
+        }
 
         if (isset($data['tags'])) {
             $post->tags()->sync($data['tags']);
         }
 
-        return redirect()->route('posts.show', $post)->with('success', 'Post created successfully.');
+        $message = (isset($data['status']) && $data['status'] === 'pending') 
+            ? 'Post submitted for admin approval.' 
+            : 'Post created successfully.';
+
+        return redirect()->route('posts.show', $post)->with('success', $message);
     }
 
     /**
@@ -94,17 +107,30 @@ class PostController extends Controller
         }
 
         if ($request->input('action') === 'publish' && $post->status === 'draft') {
-            $data['status'] = 'published';
-            $data['published_at'] = now();
+            if (auth()->user()->role === 'admin') {
+                $data['status'] = 'published';
+                $data['published_at'] = now();
+            } else {
+                $data['status'] = 'pending';
+            }
         }
 
         $post->update($data);
+
+        if (isset($data['status']) && $data['status'] === 'pending') {
+            $admins = \App\Models\User::where('role', 'admin')->get();
+            \Illuminate\Support\Facades\Notification::send($admins, new \App\Notifications\PostPendingApproval($post));
+        }
 
         if (isset($data['tags'])) {
             $post->tags()->sync($data['tags']);
         }
 
-        return redirect()->route('posts.show', $post)->with('success', 'Post updated successfully.');
+        $message = (isset($data['status']) && $data['status'] === 'pending') 
+            ? 'Post submitted for admin approval.' 
+            : 'Post updated successfully.';
+
+        return redirect()->route('posts.show', $post)->with('success', $message);
     }
 
     /**

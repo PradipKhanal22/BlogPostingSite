@@ -22,11 +22,18 @@
                                 <td class="w-1/3 text-left py-3 px-4">{{ $post->user->name }}</td>
                                 <td class="text-left py-3 px-4">{{ $post->category->name }}</td>
                                 <td class="text-left py-3 px-4">
-                                    <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $post->status == 'published' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800' }}">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full 
+                                        {{ $post->status == 'published' ? 'bg-green-200 text-green-800' : ($post->status == 'pending' ? 'bg-orange-200 text-orange-800' : 'bg-yellow-200 text-yellow-800') }}">
                                         {{ ucfirst($post->status) }}
                                     </span>
                                 </td>
                                 <td class="text-left py-3 px-4">
+                                    @if($post->status === 'pending')
+                                        <form action="{{ route('admin.posts.approve', $post) }}" method="POST" class="inline-block mr-2">
+                                            @csrf
+                                            <button type="submit" class="text-green-600 hover:underline font-medium">Approve</button>
+                                        </form>
+                                    @endif
                                     <a href="{{ route('admin.posts.edit', $post) }}" class="text-indigo-600 hover:underline">Edit</a>
                                     <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-block ml-4">
                                         @csrf
