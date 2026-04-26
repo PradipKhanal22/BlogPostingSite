@@ -26,7 +26,7 @@
                 <img class="w-10 h-10 rounded-full mr-4 border border-indigo-100" src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}" alt="{{ $post->user->name }}">
                 <div>
                     <p class="font-semibold">{{ $post->user->name }}</p>
-                    <p>{{ $post->published_at->format('M d, Y') }}</p>
+                    <p>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</p>
                 </div>
                 <span class="mx-4">|</span>
                 <a href="{{ route('categories.show', $post->category) }}" class="font-semibold text-indigo-600 hover:text-indigo-800">{{ $post->category->name }}</a>

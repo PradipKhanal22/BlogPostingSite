@@ -61,9 +61,14 @@ class PostController extends Controller
             $post->tags()->sync($data['tags']);
         }
 
-        $message = (isset($data['status']) && $data['status'] === 'pending') 
-            ? 'Post submitted for admin approval.' 
+        $message = (isset($data['status']) && $data['status'] === 'pending')
+            ? 'Post submitted for admin approval.'
             : 'Post created successfully.';
+
+        // Pending posts are not yet public — redirect to dashboard so user can see the pending status
+        if (isset($data['status']) && $data['status'] === 'pending') {
+            return redirect()->route('dashboard')->with('success', $message);
+        }
 
         return redirect()->route('posts.show', $post)->with('success', $message);
     }
@@ -73,6 +78,14 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
+        // Prevent public access to non-published posts unless the owner or an admin is viewing
+        if ($post->status !== 'published') {
+            $user = auth()->user();
+            if (!$user || ($user->id !== $post->user_id && $user->role !== 'admin')) {
+                abort(404);
+            }
+        }
+
         $post->increment('views');
         $relatedPosts = Post::where('category_id', $post->category_id)
             ->where('id', '!=', $post->id)
@@ -126,9 +139,14 @@ class PostController extends Controller
             $post->tags()->sync($data['tags']);
         }
 
-        $message = (isset($data['status']) && $data['status'] === 'pending') 
-            ? 'Post submitted for admin approval.' 
+        $message = (isset($data['status']) && $data['status'] === 'pending')
+            ? 'Post submitted for admin approval.'
             : 'Post updated successfully.';
+
+        // Pending posts are not yet public — redirect to dashboard so user can see the pending status
+        if (isset($data['status']) && $data['status'] === 'pending') {
+            return redirect()->route('dashboard')->with('success', $message);
+        }
 
         return redirect()->route('posts.show', $post)->with('success', $message);
     }

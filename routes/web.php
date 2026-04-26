@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\TaxonomyController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -55,6 +56,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('taxonomies/{id}', [TaxonomyController::class, 'update'])->name('taxonomies.update');
     Route::delete('taxonomies/{id}', [TaxonomyController::class, 'destroy'])->name('taxonomies.destroy');
     Route::resource('users', AdminUserController::class)->except(['create', 'store']);
+    Route::get('contacts', [AdminContactController::class, 'index'])->name('contacts.index');
+    Route::delete('contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contacts.destroy');
 });
 
 use App\Http\Controllers\DashboardController;
