@@ -1,14 +1,10 @@
-<x-app-layout>
-    <div class="flex min-h-screen bg-gray-50">
-        <x-admin.sidebar />
-
-        <main class="flex-1 p-8 lg:p-12">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h1 class="text-3xl font-extrabold text-gray-900">Newsletter Subscribers</h1>
-                    <p class="mt-1 text-sm text-gray-500">Manage your community mailing list.</p>
-                </div>
-            </div>
+<x-admin-layout>
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-extrabold text-gray-900">Newsletter Subscribers</h1>
+            <p class="mt-1 text-sm text-gray-500">Manage your community mailing list.</p>
+        </div>
+    </div>
 
             @if(session('success'))
                 <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-3">
@@ -58,6 +54,4 @@
             <div class="mt-8">
                 {{ $subscribers->links() }}
             </div>
-        </main>
-    </div>
-</x-app-layout>
+</x-admin-layout>

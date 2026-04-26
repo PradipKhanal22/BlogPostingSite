@@ -1,8 +1,4 @@
-<x-app-layout>
-    <div class="flex">
-        <x-admin.sidebar />
-
-        <main class="flex-1 p-6">
+<x-admin-layout>
             <div class="flex justify-between items-center mb-6">
                 <h1 class="text-3xl font-bold">Manage Posts</h1>
                 <a href="{{ route('admin.posts.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Create Post</a>
@@ -51,6 +47,4 @@
             <div class="mt-6">
                 {{ $posts->links() }}
             </div>
-        </main>
-    </div>
-</x-app-layout>
+</x-admin-layout>

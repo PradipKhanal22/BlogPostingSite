@@ -1,8 +1,4 @@
-<x-app-layout>
-    <div class="flex">
-        <x-admin.sidebar />
-
-        <main class="flex-1 p-6">
+<x-admin-layout>
             <h1 class="text-3xl font-bold mb-6">Manage Categories & Tags</h1>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -92,6 +88,4 @@
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
-</x-app-layout>
+</x-admin-layout>

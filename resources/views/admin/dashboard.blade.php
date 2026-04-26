@@ -1,9 +1,4 @@
-<x-app-layout>
-    <div class="flex min-h-screen bg-gray-50">
-        <!-- Sidebar Placeholder (Assumes x-admin.sidebar is styled nicely) -->
-        <x-admin.sidebar />
-
-        <main class="flex-1 p-8 lg:p-12">
+<x-admin-layout>
             <div class="flex items-center justify-between mb-8">
                 <div>
                     <h1 class="text-3xl font-extrabold text-gray-900">Admin Dashboard</h1>
@@ -170,8 +165,6 @@
                     </ul>
                 </div>
             </div>
-        </main>
-    </div>
     @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
@@ -331,4 +324,4 @@
         });
     </script>
     @endpush
-</x-app-layout>
+</x-admin-layout>
