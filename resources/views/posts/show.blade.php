@@ -4,17 +4,6 @@
         $metaDescription = $post->excerpt;
         $metaImage = $post->featured_image ? asset('storage/' . $post->featured_image) : null;
     @endphp
-    <div x-data="{ 
-        percent: 0,
-        updateProgress() {
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            this.percent = (window.scrollY / scrollHeight) * 100;
-        }
-    }" @scroll.window="updateProgress()">
-        <!-- Progress Bar -->
-        <div class="fixed top-0 left-0 w-full h-1 z-[60]">
-            <div class="h-full bg-indigo-600 transition-all duration-150" :style="`width: ${percent}%` shadow-lg"></div>
-        </div>
 
     <div class="container mx-auto px-4 py-16">
         <div class="max-w-4xl mx-auto">

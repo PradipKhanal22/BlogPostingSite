@@ -13,7 +13,7 @@ class CommentController extends Controller
     {
         $post->comments()->create([
             'user_id' => auth()->id(),
-            'body' => $request->body,
+            'body'    => $request->validated()['body'],
         ]);
 
         return back()->with('success', 'Comment posted successfully.');
