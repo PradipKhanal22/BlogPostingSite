@@ -10,18 +10,19 @@
                         <span class="text-xs font-semibold tracking-widest text-gray-500 uppercase">Join 12,000+ developers</span>
                     </div>
 
+
                     <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-gray-900 leading-none">
                         Share your ideas with the
                         <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">global developer community</span>
                     </h1>
 
                     <p class="mt-8 text-xl text-gray-600 max-w-lg">
-                        A beautiful, professional space for developers and tech creators to publish insightful articles, tutorials, and thoughts. 
+                        A beautiful, professional space for developers and tech creators to publish insightful articles, tutorials, and thoughts.
                         Connect, learn, and grow with <span class="font-semibold text-indigo-600">{{ $writerCount ?? 'thousands' }}</span> active writers.
                     </p>
 
                     <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                        <a href="#latest-posts" 
+                        <a href="#latest-posts"
                            class="group flex-1 sm:flex-none px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-lg rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-indigo-500/30">
                             Start Reading
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -29,7 +30,7 @@
                             </svg>
                         </a>
 
-                        <a href="{{ route('posts.create') }}" 
+                        <a href="{{ route('posts.create') }}"
                            class="flex-1 sm:flex-none px-8 py-4 border-2 border-indigo-200 hover:border-indigo-300 bg-white text-indigo-700 font-semibold text-lg rounded-2xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                             Write a Post
                         </a>
@@ -49,11 +50,11 @@
                 <!-- Right Visual -->
                 <div class="relative lg:h-[620px] flex items-center justify-center">
                     <div class="relative w-full max-w-lg lg:max-w-none">
-                        <img 
-                            src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=2850&q=80" 
-                            alt="Modern tech workspace with developers" 
+                        <img
+                            src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=2850&q=80"
+                            alt="Modern tech workspace with developers"
                             class="w-full rounded-3xl shadow-2xl object-cover aspect-[4/3] lg:aspect-auto lg:h-full transform transition-all duration-700 hover:scale-[1.03]">
-                        
+
                         <!-- Floating badge overlays -->
                         <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl px-6 py-4 flex items-center gap-4 border border-gray-100">
                             <div class="text-4xl">🚀</div>
@@ -97,7 +98,7 @@
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 @foreach ($popularCategories as $category)
-                <a href="{{ route('categories.show', $category) }}" 
+                <a href="{{ route('categories.show', $category) }}"
                    class="group bg-white border border-gray-100 hover:border-indigo-200 rounded-3xl p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col items-center text-center">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <span class="text-3xl text-indigo-600 font-black">#</span>
@@ -124,12 +125,12 @@
                     <article class="group bg-white rounded-3xl overflow-hidden border border-gray-100 hover:border-transparent hover:shadow-2xl transition-all duration-500">
                         <div class="relative h-80 overflow-hidden">
                             <a href="{{ route('posts.show', $post) }}">
-                                <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' }}" 
-                                     alt="{{ $post->title }}" 
+                                <img src="{{ $post->featured_image ? asset('storage/' . $post->featured_image) : 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' }}"
+                                     alt="{{ $post->title }}"
                                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             </a>
                             <div class="absolute top-6 left-6">
-                                <a href="{{ route('categories.show', $post->category) }}" 
+                                <a href="{{ route('categories.show', $post->category) }}"
                                    class="px-5 py-1.5 bg-white/90 backdrop-blur-md text-xs font-bold text-indigo-700 rounded-3xl shadow">
                                     {{ $post->category->name }}
                                 </a>
@@ -144,13 +145,13 @@
 
                             <div class="mt-8 flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}" 
-                                         alt="{{ $post->user->name }}" 
+                                    <img src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}"
+                                         alt="{{ $post->user->name }}"
                                          class="w-9 h-9 rounded-2xl object-cover ring-2 ring-white">
                                     <div>
                                         <p class="font-medium text-gray-900 text-sm">{{ $post->user->name }}</p>
                                         <p class="text-gray-500 text-xs">
-                                            {{ $post->published_at?->format('M j, Y') }} • 
+                                            {{ $post->published_at?->format('M j, Y') }} •
                                             {{ ceil(str_word_count(strip_tags($post->content ?? '')) / 200) }} min
                                         </p>
                                     </div>
@@ -177,9 +178,9 @@
             <div class="flex-1 lg:w-2/3">
                 <div class="flex items-center justify-between mb-10">
                     <h2 class="text-4xl font-bold tracking-tight text-gray-900">Latest Posts</h2>
-                    <a href="{{ route('posts.index') }}" 
+                    <a href="{{ route('posts.index') }}"
                        class="flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium">
-                        View all posts 
+                        View all posts
                         <span class="text-xl leading-none">→</span>
                     </a>
                 </div>
@@ -199,17 +200,17 @@
                     <p class="text-gray-600 leading-relaxed">
                         A vibrant community of developers, engineers, and tech enthusiasts sharing deep insights, tutorials, and career stories.
                     </p>
-                    <a href="{{ route('about') }}" 
+                    <a href="{{ route('about') }}"
                        class="mt-8 inline-flex items-center px-7 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-2xl transition">
                         Learn more about us
                     </a>
                 </div>
 
                 <!-- Newsletter - Enhanced -->
-                <div class="bg-white rounded-3xl p-9 shadow border border-gray-100" 
-                     x-data="{ 
-                        subscribed: false, 
-                        email: '', 
+                <div class="bg-white rounded-3xl p-9 shadow border border-gray-100"
+                     x-data="{
+                        subscribed: false,
+                        email: '',
                         loading: false,
                         error: '',
                         async subscribe() {
@@ -218,7 +219,7 @@
                             try {
                                 const response = await fetch('{{ route('newsletter.store') }}', {
                                     method: 'POST',
-                                    headers: { 
+                                    headers: {
                                         'Content-Type': 'application/json',
                                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                                     },
@@ -243,12 +244,12 @@
 
                         <form @submit.prevent="subscribe" class="mt-8">
                             <div class="flex flex-col gap-3">
-                                <input type="email" 
-                                       x-model="email" 
-                                       placeholder="you@email.com" 
+                                <input type="email"
+                                       x-model="email"
+                                       placeholder="you@email.com"
                                        class="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-indigo-300 focus:ring-0 outline-none text-base"
                                        required>
-                                <button type="submit" 
+                                <button type="submit"
                                         :disabled="loading"
                                         class="w-full py-4 bg-gray-900 hover:bg-black text-white font-semibold rounded-2xl transition disabled:opacity-70">
                                     <span x-show="!loading">Subscribe Free</span>
