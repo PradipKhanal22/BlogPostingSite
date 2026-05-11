@@ -22,6 +22,9 @@ Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::view('/contact', 'contact')->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/terms', 'terms')->name('terms');
+Route::view('/sitemap', 'sitemap')->name('sitemap');
 
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 

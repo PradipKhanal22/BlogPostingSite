@@ -63,9 +63,9 @@
             <div class="lg:col-span-3">
                 <h3 class="text-xs font-semibold tracking-[0.125em] text-gray-400 uppercase mb-6">Legal &amp; Contact</h3>
                 <ul class="space-y-4 text-sm mb-8">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Content Guidelines</a></li>
+                    <li><a href="{{ route('privacy') }}" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms') }}" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    <li><a href="{{ route('sitemap') }}" class="text-gray-400 hover:text-white transition">Sitemap</a></li>
                 </ul>
 
                 <div class="text-sm text-gray-400">
