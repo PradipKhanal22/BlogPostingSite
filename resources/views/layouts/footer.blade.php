@@ -52,8 +52,8 @@
             <div class="lg:col-span-2">
                 <h3 class="text-xs font-semibold tracking-[0.125em] text-gray-400 uppercase mb-6">Community</h3>
                 <ul class="space-y-4 text-sm">
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Trending Topics</a></li>
-                    <li><a href="#" class="text-gray-400 hover:text-white transition">Top Writers</a></li>
+                    <li><a href="{{ route('trending-topics') }}" class="text-gray-400 hover:text-white transition">Trending Topics</a></li>
+                    <li><a href="{{ route('top-writers') }}" class="text-gray-400 hover:text-white transition">Top Writers</a></li>
                     <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white transition">About Us</a></li>
                     <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-white transition">Contact</a></li>
                 </ul>

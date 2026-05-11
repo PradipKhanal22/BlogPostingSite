@@ -1,13 +1,13 @@
 <x-app-layout>
     <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 dark:from-indigo-800 dark:via-indigo-700 dark:to-violet-800 overflow-hidden">
+    <div class="relative w-full bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 dark:from-indigo-800 dark:via-indigo-700 dark:to-violet-800 overflow-hidden">
         <!-- Animated background elements -->
-        <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute -bottom-32 -left-32 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div class="absolute -bottom-32 -left-32 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 1000ms;"></div>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <!-- Left Content -->
                 <div>
@@ -48,9 +48,9 @@
         </div>
     </div>
 
-    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 lg:py-24">
+    <div class="relative bg-gray-50 dark:bg-gray-900 py-16 lg:py-24">
         <!-- Background pattern -->
-        <div class="absolute inset-0 -z-10 bg-[radial-gradient(#1f2937_0.8px,transparent_1px)] dark:[background-size:40px_40px] opacity-0 dark:opacity-30"></div>
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(#1f2937_0.8px,transparent_1px)] [background-size:40px_40px] opacity-0 dark:opacity-30"></div>
 
         <div class="max-w-4xl mx-auto px-6 lg:px-8">
             <!-- Header -->

@@ -1,13 +1,13 @@
 <x-app-layout>
     <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-violet-600 via-purple-500 to-indigo-600 dark:from-violet-800 dark:via-purple-700 dark:to-indigo-800 overflow-hidden">
+    <div class="relative w-full bg-gradient-to-br from-violet-600 via-purple-500 to-indigo-600 dark:from-violet-800 dark:via-purple-700 dark:to-indigo-800 overflow-hidden">
         <!-- Animated background elements -->
-        <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="absolute -top-40 -left-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 1000ms;"></div>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <!-- Right Visual (Left for Terms) -->
                 <div class="hidden lg:flex justify-center items-center">
@@ -48,9 +48,9 @@
         </div>
     </div>
 
-    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 lg:py-24">
+    <div class="relative bg-gray-50 dark:bg-gray-900 py-16 lg:py-24">
         <!-- Background pattern -->
-        <div class="absolute inset-0 -z-10 bg-[radial-gradient(#1f2937_0.8px,transparent_1px)] dark:[background-size:40px_40px] opacity-0 dark:opacity-30"></div>
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(#1f2937_0.8px,transparent_1px)] [background-size:40px_40px] opacity-0 dark:opacity-30"></div>
 
         <div class="max-w-4xl mx-auto px-6 lg:px-8">
             <!-- Header -->
@@ -63,10 +63,10 @@
                         Terms & Conditions
                     </span>
                 </div>
-                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 tracking-tight">
                     Terms of Service
                 </h1>
-                <p class="text-lg text-gray-600 dark:text-gray-400">
+                <p class="text-gray-600 dark:text-gray-400">
                     Last updated: {{ now()->format('F j, Y') }}
                 </p>
             </div>

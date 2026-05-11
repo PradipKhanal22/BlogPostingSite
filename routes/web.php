@@ -25,6 +25,8 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsle
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/terms', 'terms')->name('terms');
 Route::view('/sitemap', 'sitemap')->name('sitemap');
+Route::view('/trending-topics', 'trending-topics')->name('trending-topics');
+Route::view('/top-writers', 'top-writers')->name('top-writers');
 
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 
