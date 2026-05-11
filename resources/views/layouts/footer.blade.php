@@ -4,7 +4,7 @@
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-16">
-            
+
             <!-- Brand Column -->
             <div class="lg:col-span-5">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 mb-6 group">
@@ -14,12 +14,12 @@
                         </svg>
                     </div>
                     <span class="font-bold text-3xl tracking-tighter text-white">
-                        Blog<span class="text-indigo-500">Site</span>
+                        BugBuster<span class="text-indigo-500">Blog</span>
                     </span>
                 </a>
 
                 <p class="text-gray-400 max-w-md leading-relaxed text-[15px]">
-                    A modern platform where developers and tech creators share high-quality insights, 
+                    A modern platform where developers and tech creators share high-quality insights,
                     tutorials, and stories with the global community.
                 </p>
 
@@ -91,12 +91,11 @@
             <p class="text-gray-500">
                 &copy; {{ date('Y') }} {{ config('app.name', 'BlogSite') }}. All rights reserved.
             </p>
-            
+
             <p class="text-gray-500 flex items-center gap-1.5">
-                Crafted with 
-                <span class="text-red-500">❤️</span> 
-                in Kawasoti by 
-                <span class="font-medium text-gray-400">Pradip Khanal</span>
+                Idea Generation and Development
+                in Kawasoti by
+                <a href="https://github.com/PradipKhanal22" target="_blank" class="text-indigo-500 hover:text-indigo-700 underline">Pradip Khanal</a>
             </p>
 
             <div class="flex items-center gap-6 text-xs text-gray-500">

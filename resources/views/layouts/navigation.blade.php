@@ -7,7 +7,7 @@
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center gap-2">
                         <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Blog<span class="text-indigo-600">Site</span></span>
+                        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">BugBuster<span class="text-indigo-600">Blog</span></span>
                     </a>
                 </div>
 
@@ -115,7 +115,7 @@
                             @endif
                         </x-slot>
                     </x-dropdown>
-                    
+
                 @endauth
             </div>
 
@@ -178,7 +178,7 @@
                             {{ __('Create New Post') }}
                         </span>
                     </x-responsive-nav-link>
-                    
+
                     @if(Auth::user()->role === 'admin')
                         <x-responsive-nav-link :href="route('admin.dashboard')">
                             {{ __('Admin Dashboard') }}
