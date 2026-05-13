@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" 
-      x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" 
-      x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" 
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+      x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
+      x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))"
       :class="{ 'dark': darkMode }">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <x-meta-tags 
-            :title="$title ?? null" 
-            :description="$metaDescription ?? null" 
-            :image="$metaImage ?? null" 
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+        <x-meta-tags
+            :title="$title ?? null"
+            :description="$metaDescription ?? null"
+            :image="$metaImage ?? null"
         />
 
         <!-- Fonts -->
@@ -48,10 +51,10 @@
                 @include('layouts.footer')
             @endunless
         </div>
-        
+
         <x-delete-modal />
         <x-toast />
-        
+
         @stack('scripts')
         <!-- Alpine.js Scroll to Top -->
     <div x-data="{ show: false }" @scroll.window="show = (window.pageYOffset > 500)" class="fixed bottom-8 right-8 z-50">
