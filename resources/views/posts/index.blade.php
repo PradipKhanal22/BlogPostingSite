@@ -1,6 +1,6 @@
 <x-app-layout>
     <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 dark:from-indigo-900 dark:via-purple-900 dark:to-pink-800 overflow-hidden">
+    <div class="relative bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 dark:from-indigo-900 dark:via-indigo-900 dark:to-indigo-800 overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:50px_50px]"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-gray-50 dark:from-gray-950 to-transparent opacity-20"></div>
 
@@ -14,7 +14,7 @@
                     <span class="text-sm font-medium text-white">{{ $posts->total() }} Articles</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight">
-                    Explore Our <span class="bg-gradient-to-r from-yellow-200 to-pink-200 bg-clip-text text-transparent">Blog Posts</span>
+                    Explore Our Blog Posts
                 </h1>
                 <p class="text-lg text-purple-100 mb-8 max-w-2xl mx-auto">
                     Discover insights, tutorials, and stories from our community of developers and tech enthusiasts.
