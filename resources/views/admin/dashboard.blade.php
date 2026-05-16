@@ -5,6 +5,9 @@
                     <p class="mt-1 text-sm text-gray-500">Platform overview and management.</p>
                 </div>
                 <div class="flex items-center gap-4">
+                    <a href="{{ route('admin.banners.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-200 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 shadow-sm transition">
+                        Banners
+                    </a>
                     <a href="{{ route('admin.posts.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         New Post
@@ -172,7 +175,7 @@
             // Views Chart
             const viewsCtx = document.getElementById('viewsChart').getContext('2d');
             const viewsData = @json($viewsTrend);
-            
+
             new Chart(viewsCtx, {
                 type: 'line',
                 data: {
@@ -215,7 +218,7 @@
             // Category Chart
             const categoryCtx = document.getElementById('categoryChart').getContext('2d');
             const catData = @json($categoryData);
-            
+
             new Chart(categoryCtx, {
                 type: 'doughnut',
                 data: {
@@ -248,7 +251,7 @@
             // User Growth Chart
             const userGrowthCtx = document.getElementById('userGrowthChart').getContext('2d');
             const userGrowthData = @json($userGrowth);
-            
+
             new Chart(userGrowthCtx, {
                 type: 'bar',
                 data: {
@@ -274,7 +277,7 @@
             // Status Chart
             const statusCtx = document.getElementById('statusChart').getContext('2d');
             const statusData = @json($postStatusData);
-            
+
             new Chart(statusCtx, {
                 type: 'pie',
                 data: {
@@ -297,7 +300,7 @@
             // Comment Activity Chart
             const commentCtx = document.getElementById('commentActivityChart').getContext('2d');
             const commentData = @json($commentActivity);
-            
+
             new Chart(commentCtx, {
                 type: 'line',
                 data: {

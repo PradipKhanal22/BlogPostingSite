@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\BannerController as AdminBannerController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\TaxonomyController;
@@ -51,6 +52,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::resource('posts', AdminPostController::class);
     Route::post('posts/{post}/approve', [AdminPostController::class, 'approve'])->name('posts.approve');
+    Route::resource('banners', AdminBannerController::class)->except(['show']);
+    Route::patch('banners/{banner}/toggle', [AdminBannerController::class, 'toggle'])->name('banners.toggle');
     Route::post('notifications/read', function () {
         auth()->user()->unreadNotifications->markAsRead();
         return back();

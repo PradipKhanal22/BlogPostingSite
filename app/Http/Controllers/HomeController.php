@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Banner;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -15,8 +16,9 @@ class HomeController extends Controller
         $latestPosts = Post::where('status', 'published')->latest()->take(9)->get();
         $popularCategories = Category::withCount('posts')->orderBy('posts_count', 'desc')->take(5)->get();
         $writerCount = User::count();
+        $banners = Banner::active()->ordered()->take(3)->get();
 
-        return view('welcome', compact('featuredPosts', 'latestPosts', 'popularCategories', 'writerCount'));
+        return view('welcome', compact('featuredPosts', 'latestPosts', 'popularCategories', 'writerCount', 'banners'));
     }
 
     public function about()

@@ -1,4 +1,5 @@
 <x-app-layout>
+    <x-banner-popup :banners="$banners" />
     <!-- Hero Section - Modern Full-Height Immersive -->
     <section class="relative bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 overflow-hidden min-h-screen flex items-center">
         <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-20 lg:pt-0">
