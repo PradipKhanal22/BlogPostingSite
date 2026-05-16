@@ -25,13 +25,13 @@
                             <polygon points="0,100 100,0 100,100" />
                         </svg>
                     </div>
-                    
+
                     <div class="relative z-10">
                         <div class="mb-8">
                             <h2 class="text-2xl font-bold mb-2">Contact Information</h2>
                             <div class="w-16 h-1 bg-white/30 rounded-full"></div>
                         </div>
-                        
+
                         <div class="space-y-6">
                             <div class="flex items-center gap-4 group/item">
                                 <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover/item:bg-white group-hover/item:text-indigo-600 transition-all">
@@ -42,7 +42,7 @@
                                     <span class="text-white font-medium">+1 (555) 000-0000</span>
                                 </div>
                             </div>
-                            
+
                             <div class="flex items-center gap-4 group/item">
                                 <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover/item:bg-white group-hover/item:text-indigo-600 transition-all">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v10a2 2 0 002 2z" /></svg>
@@ -52,7 +52,7 @@
                                     <span class="text-white font-medium">hello@blogsite.com</span>
                                 </div>
                             </div>
-                            
+
                             <div class="flex items-center gap-4 group/item">
                                 <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover/item:bg-white group-hover/item:text-indigo-600 transition-all">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -120,13 +120,13 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                         </svg>
                                     </div>
-                                    <input type="text" name="name" id="name" value="{{ old('name') }}" 
-                                        class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('name') border-red-500 @enderror" 
+                                    <input type="text" name="name" id="name" value="{{ old('name') }}"
+                                        class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('name') border-red-500 @enderror"
                                         placeholder="John Doe">
                                 </div>
                                 @error('name') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                             </div>
-                            
+
                             <div class="group">
                                 <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
                                     Email Address <span class="text-red-500">*</span>
@@ -137,14 +137,14 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                         </svg>
                                     </div>
-                                    <input type="email" name="email" id="email" value="{{ old('email') }}" 
-                                        class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('email') border-red-500 @enderror" 
+                                    <input type="email" name="email" id="email" value="{{ old('email') }}"
+                                        class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('email') border-red-500 @enderror"
                                         placeholder="john@example.com">
                                 </div>
                                 @error('email') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                             </div>
                         </div>
-                        
+
                         <div class="group">
                             <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
                             <div class="relative">
@@ -153,13 +153,13 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
                                     </svg>
                                 </div>
-                                <input type="text" name="subject" id="subject" value="{{ old('subject') }}" 
-                                    class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('subject') border-red-500 @enderror" 
+                                <input type="text" name="subject" id="subject" value="{{ old('subject') }}"
+                                    class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('subject') border-red-500 @enderror"
                                     placeholder="How can we help?">
                             </div>
                             @error('subject') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
-                        
+
                         <div class="group">
                             <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
                                 Message <span class="text-red-500">*</span>
@@ -170,13 +170,13 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                                     </svg>
                                 </div>
-                                <textarea id="message" name="message" rows="6" 
-                                    class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('message') border-red-500 @enderror" 
+                                <textarea id="message" name="message" rows="6"
+                                    class="pl-10 w-full rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500 transition-all @error('message') border-red-500 @enderror"
                                     placeholder="Your message here...">{{ old('message') }}</textarea>
                             </div>
                             @error('message') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                         </div>
-                        
+
                         <!-- Success Message (if any from session) -->
                         @if(session('success'))
                             <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in-up">
@@ -186,7 +186,7 @@
                                 {{ session('success') }}
                             </div>
                         @endif
-                        
+
                         <button type="submit" class="group relative w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-4 px-6 rounded-xl hover:from-indigo-700 hover:to-purple-700 transform hover:-translate-y-1 transition-all duration-200 shadow-lg hover:shadow-xl overflow-hidden">
                             <span class="relative z-10 flex items-center justify-center gap-2">
                                 Send Message
@@ -214,7 +214,7 @@
                 transform: translateY(0);
             }
         }
-        
+
         @keyframes pulse {
             0%, 100% {
                 opacity: 0.3;
@@ -225,32 +225,32 @@
                 transform: scale(1.1);
             }
         }
-        
+
         .animate-fade-in-up {
             animation: fade-in-up 0.8s ease-out forwards;
         }
-        
+
         .animate-pulse {
             animation: pulse 4s ease-in-out infinite;
         }
-        
+
         .animation-delay-2000 {
             animation-delay: 2s;
         }
-        
+
         .animation-delay-300 {
             animation-delay: 0.3s;
         }
-        
+
         .animation-delay-600 {
             animation-delay: 0.6s;
         }
-        
+
         /* Smooth transitions for form inputs */
         input, textarea {
             transition: all 0.3s ease;
         }
-        
+
         input:focus, textarea:focus {
             transform: translateY(-2px);
         }
