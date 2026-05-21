@@ -13,9 +13,11 @@
         </h2>
         <p class="text-gray-700 dark:text-gray-400 mb-4 line-clamp-3">{{ $post->excerpt }}</p>
         <div class="flex items-center">
-            <img class="w-10 h-10 rounded-full mr-4" src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}" alt="{{ $post->user->name }}">
+            <a href="{{ route('users.show', $post->user) }}" class="shrink-0 mr-4">
+                <img class="w-10 h-10 rounded-full object-cover ring-2 ring-transparent hover:ring-indigo-200 transition" src="{{ $post->user->profile_image ? asset('storage/' . $post->user->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($post->user->name).'&color=4F46E5&background=EEF2FF' }}" alt="{{ $post->user->name }}">
+            </a>
             <div class="text-sm">
-                <p class="text-gray-900 dark:text-white font-semibold">{{ $post->user->name }}</p>
+                <a href="{{ route('users.show', $post->user) }}" class="text-gray-900 dark:text-white font-semibold hover:text-indigo-600 transition">{{ $post->user->name }}</a>
                 <div class="flex items-center text-gray-500 gap-3">
                     <span>{{ $post->published_at->format('M d, Y') }}</span>
                     <span class="flex items-center gap-1">

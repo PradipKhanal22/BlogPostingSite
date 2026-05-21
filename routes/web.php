@@ -11,6 +11,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TagController;
@@ -28,6 +29,7 @@ Route::view('/terms', 'terms')->name('terms');
 Route::view('/sitemap', 'sitemap')->name('sitemap');
 Route::view('/trending-topics', 'trending-topics')->name('trending-topics');
 Route::view('/top-writers', 'top-writers')->name('top-writers');
+Route::get('/users/{user}', [FollowController::class, 'show'])->name('users.show');
 
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 
@@ -37,6 +39,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
     Route::put('/posts/{post}', [PostController::class, 'update'])->name('posts.update');
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+    Route::post('/follow/{id}', [FollowController::class, 'follow'])->name('follow');
+    Route::delete('/unfollow/{id}', [FollowController::class, 'unfollow'])->name('unfollow');
+    Route::get('/users/{id}/followers', [FollowController::class, 'followers'])->name('users.followers');
+    Route::get('/users/{id}/following', [FollowController::class, 'following'])->name('users.following');
 });
 
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
