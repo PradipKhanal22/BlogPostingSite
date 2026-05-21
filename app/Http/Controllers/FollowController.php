@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\NewFollower;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -27,6 +28,13 @@ class FollowController extends Controller
         }
 
         $currentUser->following()->attach($userToFollow->id);
+
+        // Notify the user that they have a new follower
+        try {
+            $userToFollow->notify(new NewFollower($currentUser));
+        } catch (\Exception $e) {
+            // swallow notification errors to avoid breaking follow flow
+        }
 
         return back()->with('success', 'You are now following ' . $userToFollow->name . '.');
     }

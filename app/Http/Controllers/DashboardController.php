@@ -56,6 +56,14 @@ class DashboardController extends Controller
             ->reverse()
             ->values();
 
+        // Notifications (unread)
+        $unreadNotifications = $user->unreadNotifications()->orderBy('created_at', 'desc')->take(10)->get();
+        $unreadCount = $user->unreadNotifications()->count();
+
+        // Followers & Following (recent)
+        $recentFollowers = $user->followers()->latest()->take(12)->get();
+        $recentFollowing = $user->following()->latest()->take(12)->get();
+
         return view('dashboard', compact(
             'user', 
             'posts', 
@@ -68,6 +76,7 @@ class DashboardController extends Controller
             'postStatusData',
             'userCategoryData',
             'userCommentActivity'
+            ,'unreadNotifications','unreadCount','recentFollowers','recentFollowing'
         ));
     }
 }

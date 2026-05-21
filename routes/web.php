@@ -15,6 +15,7 @@ use App\Http\Controllers\FollowController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\Auth\SocialAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -43,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/unfollow/{id}', [FollowController::class, 'unfollow'])->name('unfollow');
     Route::get('/users/{id}/followers', [FollowController::class, 'followers'])->name('users.followers');
     Route::get('/users/{id}/following', [FollowController::class, 'following'])->name('users.following');
+
+    // Notifications
+    Route::post('/notifications/read-all', [App\Http\Controllers\NotificationController::class, 'markAllRead'])->name('notifications.readAll');
+    Route::post('/notifications/{id}/read', [App\Http\Controllers\NotificationController::class, 'markRead'])->name('notifications.read');
 });
 
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
@@ -85,3 +90,7 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// OAuth routes (Socialite)
+Route::get('auth/{provider}', [SocialAuthController::class, 'redirect'])->name('social.redirect');
+Route::get('auth/{provider}/callback', [SocialAuthController::class, 'callback'])->name('social.callback');

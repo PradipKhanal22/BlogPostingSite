@@ -11,10 +11,49 @@
                         <p class="text-gray-500 mt-1">Manage your posts, track performance, and write your next great idea.</p>
                     </div>
                     <div class="md:ml-auto mt-4 md:mt-0">
-                        <a href="{{ route('posts.create') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm hover:shadow-md gap-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                            Write New Post
-                        </a>
+                        <div class="flex items-center gap-3">
+                            <div class="relative" id="notification-bell">
+                                <button id="notifToggle" class="relative inline-flex items-center justify-center p-2 bg-white border rounded-full text-gray-600 hover:text-gray-800 hover:shadow-sm transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                    @if($unreadCount > 0)
+                                        <span id="notifCount" class="absolute -top-1 -end-1 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold leading-none text-white bg-red-600 rounded-full">{{ $unreadCount }}</span>
+                                    @endif
+                                </button>
+                                <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white border rounded-lg shadow-lg z-50">
+                                    <div class="p-3 border-b flex items-center justify-between">
+                                        <span class="font-semibold">Notifications</span>
+                                        <button id="markAllRead" class="text-sm text-indigo-600 hover:underline">Mark all read</button>
+                                    </div>
+                                    <div class="max-h-60 overflow-y-auto">
+                                        @forelse($unreadNotifications as $notification)
+                                            <div class="p-3 border-b hover:bg-gray-50 flex items-start gap-3">
+                                                <div class="flex-1">
+                                                    <div class="text-sm text-gray-800">
+                                                        @if(isset($notification->data['message']))
+                                                            {{ $notification->data['message'] }}
+                                                        @elseif(isset($notification->data['title']))
+                                                            {{ $notification->data['title'] }}
+                                                        @else
+                                                            {{ class_basename($notification->type) }}
+                                                        @endif
+                                                    </div>
+                                                    <div class="text-xs text-gray-500 mt-1">{{ $notification->created_at->diffForHumans() }}</div>
+                                                </div>
+                                                <div>
+                                                    <button data-id="{{ $notification->id }}" class="mark-read-btn text-sm text-indigo-600">Mark</button>
+                                                </div>
+                                            </div>
+                                        @empty
+                                            <div class="p-4 text-center text-sm text-gray-500">No new notifications</div>
+                                        @endforelse
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{{ route('posts.create') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm hover:shadow-md gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                Write New Post
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -43,6 +82,43 @@
                     <div class="bg-green-50 rounded-xl p-4 border border-green-100 text-center">
                         <p class="text-sm font-medium text-green-600 uppercase tracking-wider mb-1">Comments</p>
                         <p class="text-3xl font-bold text-green-900">{{ number_format($totalComments) }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Followers & Following Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900">Followers</h3>
+                        <a href="{{ route('users.followers', $user->id) }}" class="text-sm text-indigo-600 hover:underline">View all</a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        @forelse($recentFollowers as $follower)
+                            <a href="{{ route('users.show', $follower) }}" class="flex flex-col items-center text-center p-2 hover:bg-gray-50 rounded">
+                                <img src="{{ $follower->profile_image ? asset('storage/' . $follower->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($follower->name).'&color=64748B&background=F8FAFC&size=96' }}" alt="{{ $follower->name }}" class="w-16 h-16 rounded-full object-cover mb-2">
+                                <div class="text-sm font-medium text-gray-800 truncate" title="{{ $follower->name }}">{{ $follower->name }}</div>
+                            </a>
+                        @empty
+                            <div class="p-4 text-sm text-gray-500">You have no followers yet.</div>
+                        @endforelse
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900">Following</h3>
+                        <a href="{{ route('users.following', $user->id) }}" class="text-sm text-indigo-600 hover:underline">View all</a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        @forelse($recentFollowing as $followed)
+                            <a href="{{ route('users.show', $followed) }}" class="flex flex-col items-center text-center p-2 hover:bg-gray-50 rounded">
+                                <img src="{{ $followed->profile_image ? asset('storage/' . $followed->profile_image) : 'https://ui-avatars.com/api/?name='.urlencode($followed->name).'&color=64748B&background=F8FAFC&size=96' }}" alt="{{ $followed->name }}" class="w-16 h-16 rounded-full object-cover mb-2">
+                                <div class="text-sm font-medium text-gray-800 truncate" title="{{ $followed->name }}">{{ $followed->name }}</div>
+                            </a>
+                        @empty
+                            <div class="p-4 text-sm text-gray-500">You are not following anyone yet.</div>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -170,6 +246,72 @@
     </div>
     @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Notification dropdown and AJAX mark-read handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.getElementById('notifToggle');
+            const dropdown = document.getElementById('notifDropdown');
+            const markAll = document.getElementById('markAllRead');
+
+            if (toggle && dropdown) {
+                toggle.addEventListener('click', function(e) {
+                    dropdown.classList.toggle('hidden');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!document.getElementById('notification-bell').contains(e.target)) {
+                        if (!dropdown.classList.contains('hidden')) dropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Mark single notification read
+            document.querySelectorAll('.mark-read-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                    const id = this.getAttribute('data-id');
+                    fetch(`/notifications/${id}/read`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({})
+                    }).then(r => {
+                        if (r.ok) {
+                            // remove this notification from the list
+                            const node = this.closest('.p-3');
+                            if (node) node.remove();
+                            const countEl = document.getElementById('notifCount');
+                            if (countEl) {
+                                let c = parseInt(countEl.textContent || '0') - 1;
+                                if (c <= 0) countEl.remove(); else countEl.textContent = c;
+                            }
+                            location.reload();
+                        }
+                    });
+                });
+            });
+
+            // Mark all read
+            if (markAll) {
+                markAll.addEventListener('click', function() {
+                    fetch(`/notifications/read-all`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({})
+                    }).then(r => {
+                        if (r.ok) {
+                            location.reload();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const ctx = document.getElementById('performanceChart').getContext('2d');

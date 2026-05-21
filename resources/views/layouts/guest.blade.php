@@ -36,7 +36,7 @@
                     </div>
 
                     <div class="mt-4 mb-8 text-center">
-                        <h2 class="text-2xl font-bold text-gray-900">Welcome to BlogSite</h2>
+                        <h2 class="text-2xl font-bold text-gray-900">Welcome to BugBuster Blog</h2>
                         <p class="text-sm text-gray-500 mt-1">Please enter your details to continue.</p>
                     </div>
 
